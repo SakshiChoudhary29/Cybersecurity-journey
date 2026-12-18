@@ -1,0 +1,80 @@
+
+# Day 5 - Arrays in DSA
+
+## 1. What is an Array?
+An array is a linear data structure that stores multiple
+elements in an ordered sequence. Elements are accessed
+using their index positions.
+
+## 2. Characteristics of Arrays
+- Elements are stored in an ordered manner.
+- Elements are accessed using indexes.
+- Traditional arrays generally store the same data type.
+- Array indexing usually starts from 0.
+- Arrays support efficient random access.
+
+## 3. Types of Arrays
+
+### One-Dimensional Array
+Stores elements in a single sequence.
+
+Example:
+[10, 20, 30, 40, 50]
+
+### Two-Dimensional Array
+Stores elements in rows and columns.
+
+Example:
+[
+ [1, 2, 3],
+ [4, 5, 6]
+]
+
+## 4. Basic Array Operations
+
+- Traversal: Visiting every element.
+- Insertion: Adding a new element.
+- Deletion: Removing an element.
+- Searching: Finding an element.
+- Updating: Modifying an element.
+- Accessing: Retrieving an element.
+
+## 5. Linear Search
+Linear search checks each element one by one
+until the required element is found.
+
+Example:
+Array = [10, 20, 30, 40, 50]
+Search = 30
+Result = Found at index 2.
+
+## 6. Time Complexity
+
+| Operation | Complexity |
+|---|---|
+| Access | O(1) |
+| Traversal | O(n) |
+| Linear Search | O(n) |
+| Insertion at beginning | O(n) |
+| Deletion at beginning | O(n) |
+
+## 7. Advantages
+- Easy element access.
+- Simple structure.
+- Efficient traversal.
+- Useful for storing collections of data.
+
+## 8. Disadvantages
+- Fixed-size arrays cannot grow automatically.
+- Insertion and deletion may require shifting.
+- Traditional arrays generally store one data type.
+
+## 9. Applications
+- Storing student marks.
+- Image processing.
+- Mathematical calculations.
+- Implementing stacks and queues.
+
+## 10. Conclusion
+Arrays are fundamental data structures that help
+organize and process multiple elements efficiently.
