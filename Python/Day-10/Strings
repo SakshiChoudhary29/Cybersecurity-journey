@@ -1,0 +1,127 @@
+DAY-10: Python Basics 
+
+#string and string methods
+#Strings are sequences of characters enclosed in single or double quotes.  Python provides various methods to manipulate strings. 
+
+#-------------------------------------------------------------------------------------------------------------------------------------------
+
+#concatination :addition of two strings using the + operator
+str1 = "Hello"
+str2 = "World"
+final_string = str1 + " " + str2#storing the concatenated string in a variable
+print(final_string)  # Output: Hello World
+
+#-----------------------------------------------------------------------------------------------------------------------------------------
+
+#length of a string :calalute the length of a string using the len() function
+print(len(str1))#characters of str1(hello)
+print(len(str2))#characters of str2(world)
+
+#note: spaces are also counted as characters in the length of a string.
+
+#------------------------------------------------------------------------------------------------------------------------------------------
+
+#indexing:starts from 0,access individual characters in a string using their index
+print(str1[0])  # Output: H
+print(str1[1])  # Output: e
+
+#------------------------------------------------------------------------------------------------------------------------------------------
+
+#slicing:extract a portion of a string using slicing syntax [start:end]
+#str[starting index : ending index]
+
+print(final_string[0:3])  # Output: Hel
+print(final_string[2:5])   # Output: llo,auto ends at the end of the string if ending index is not specified
+print(final_string[:3])   # Output: Hel,auto starts from 0
+
+#--------------------------------------------------------------------------------------------------------------------------------------------
+
+#negative indexing:access characters from the end of the string using negative indices
+#starts from -1
+
+print(final_string[-1])  # Output: d
+print(final_string[-3:-1]) # Output:rl
+
+#-------------------------------------------------------------------------------------------------------------------------------------------
+
+#STRING FUNCTIONS 
+str="i love java programming"
+
+#------------------------------------------------------------------------------------------------------------------------------------------
+#1.str.endswith()= returns true if ends with ,else false
+
+str.endswith("mming")
+
+#-------------------------------------------------------------------------------------------------------------------------------------------
+
+#2.str.startswith()
+str.startswith("i")
+
+#--------------------------------------------------------------------------------------------------------------------------------------------
+
+#3.str.capitalize()= capitalize 1st char,donot changes in actual str untill we dont store it 
+
+str.capitalize()
+print(str)
+str=str.capitalize()#storing changes in the actual string 
+
+#----------------------------------------------------------------------------------------------------------------------------------------------
+
+#4.str.replace(old,new),replaces all occurrences
+str.replace("l","L")
+
+#----------------------------------------------------------------------------------------------------------------------------------------------
+
+#5.str.find(word),returns the 1st index of 1st occur
+str.find("l")
+#return -1,if we search for non valid ,like str.find("Q"),output=-1
+
+#----------------------------------------------------------------------------------------------------------------------------------------------
+
+#6.str.count(),counts the occurrence of existance of th word /char
+str.count("o")
+
+#---------------------------------------------------------------------------------------------------------------------------------------------
+
+#7.str.center(width,fillchar),center returns centered str length width,padding is done to specify fill char
+str.center(2,"*")
+
+#-----------------------------------------------------------------------------------------------------------------------------------------------
+
+#8.str.lower(),Converts all characters into lowercase.
+
+text = "HELLO"
+print(text.lower())
+#-------------------------------------------------------------------------------------------------------------------------------------------------
+
+#9.str.upper(),Converts all characters into uppercase.
+
+text = "hello"
+print(text.upper())
+
+#-------------------------------------------------------------------------------------------------------------------------------------------------
+
+#10.str.strip(),Removes spaces from the beginning and end.
+
+text = "  hello  "
+print(text.strip())
+
+#-------------------------------------------------------------------------------------------------------------------------------------------------
+
+#PRACTICE QUESTION
+
+#name=input("Enter Name: ")
+#print(len(name))
+
+clg="sakshi earns few$ every month $$"
+print(clg.count("$"))
+
+Important Point
+
+Strings are immutable in Python. This means string methods do not directly modify the original string. 
+They return a new string.
+
+
+Cybersecurity Application
+
+String methods help clean and normalize suspicious emails, SMS messages and URLs before analyzing them.
