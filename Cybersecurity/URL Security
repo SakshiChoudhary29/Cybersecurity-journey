@@ -1,0 +1,50 @@
+# Cybersecurity Day 11 – URL Analysis
+
+## 1. What is a URL?
+URL stands for Uniform Resource Locator. It is the address used to access a resource on the internet.
+
+Example:
+https://www.example.com/login?id=123
+
+## 2. Parts of a URL
+
+- Protocol: https
+- Subdomain: www
+- Domain: example.com
+- Path: /login
+- Query parameter: id=123
+
+## 3. HTTP vs HTTPS
+
+HTTP:
+- Data is transferred without TLS encryption.
+- Less secure for sensitive information.
+
+HTTPS:
+- Uses TLS to encrypt communication.
+- Helps protect data during transmission.
+- Does not guarantee that a website itself is trustworthy.
+
+## 4. Common URL Warning Signs
+
+1. Misspelled brand names.
+2. Suspicious or misleading subdomains.
+3. Unusual domain extensions.
+4. Excessive special characters.
+5. URL shorteners hiding the destination.
+6. Unexpected login or payment requests.
+7. Domains that imitate trusted websites.
+
+## 5. Important Security Concept
+
+A URL containing HTTPS is not automatically safe. Phishing websites can also use HTTPS.
+
+## 6. PhishGuard Connection
+
+Our project will eventually:
+- Extract URLs from emails and SMS.
+- Identify URL components.
+- Check suspicious patterns.
+- Generate an explainable risk score.
+
+Remember: Never open suspicious URLs just to test whether they are malicious.
