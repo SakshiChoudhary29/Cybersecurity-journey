@@ -1,0 +1,161 @@
+# Day 12 – Phishing Attacks and Phishing Indicators
+
+## 1. What is Phishing?
+
+Phishing is a type of cyberattack in which attackers pretend to be trusted individuals or organizations to trick users into sharing sensitive information.
+
+Attackers may try to steal:
+- Passwords
+- Banking details
+- OTPs
+- Personal information
+- Login credentials
+
+## 2. How Does Phishing Work?
+
+A phishing attack generally follows these steps:
+
+1. An attacker creates a fake email, SMS or website.
+2. The attacker sends it to the victim.
+3. The message creates urgency or offers something attractive.
+4. The victim clicks a malicious link or shares sensitive information.
+5. The attacker may steal the victim's information.
+
+## 3. Types of Phishing
+
+### A. Email Phishing
+Attackers send fake emails pretending to be banks, companies or other trusted organizations.
+
+Example: A fake bank email asking users to verify their accounts.
+
+### B. SMS Phishing (Smishing)
+Smishing is phishing performed through SMS messages.
+
+Example: A message claiming that a bank account will be blocked unless the user clicks a link.
+
+### C. Spear Phishing
+A targeted phishing attack designed for a specific person or organization.
+
+### D. Whaling
+A phishing attack that specifically targets senior executives or important individuals in an organization.
+
+### E. Website Phishing
+Attackers create fake websites that look similar to legitimate websites to steal login credentials or personal information.
+
+## 4. Common Phishing Indicators
+
+Phishing indicators are warning signs that may suggest a message or website is malicious.
+
+1. Urgent or threatening language.
+2. Unknown or suspicious sender addresses.
+3. Unexpected attachments.
+4. Misspelled domain names.
+5. Shortened or misleading URLs.
+6. Requests for passwords or OTPs.
+7. Unexpected prizes or offers.
+8. Poor grammar or unusual formatting.
+
+Important: One indicator alone does not prove that a message is phishing. Multiple indicators should be considered together.
+
+## 5. Difference Between Legitimate and Suspicious Messages
+
+| Legitimate Message | Suspicious Message |
+|---|---|
+| Expected communication | Unexpected communication |
+| Recognizable sender | Unknown or impersonated sender |
+| Relevant information | Unusual requests |
+| Verified website domain | Misleading domain |
+| No unnecessary urgency | Creates artificial urgency |
+
+## 6. What is URL Phishing?
+
+URL phishing involves using deceptive links to redirect users to malicious websites.
+
+Attackers may use:
+- Fake login pages
+- Misspelled domain names
+- URL shorteners
+- Lookalike domains
+- Misleading website addresses
+
+Example:
+
+A fake website may use a domain that looks similar to a bank's official domain.
+
+Always verify the complete domain before entering sensitive information.
+
+## 7. How to Protect Yourself from Phishing
+
+1. Never share OTPs or passwords.
+2. Verify the sender before trusting a message.
+3. Check website domains carefully.
+4. Avoid clicking unexpected links.
+5. Do not download suspicious attachments.
+6. Enable multi-factor authentication.
+7. Keep browsers and operating systems updated.
+8. Report suspicious messages.
+
+## 8. Introduction to Phishing Detection Systems
+
+A phishing detection system analyzes messages, URLs and other information to identify suspicious activity.
+
+Common detection methods include:
+
+- Keyword-based detection
+- URL analysis
+- Sender verification
+- Domain analysis
+- Machine learning classification
+
+## 9. Practical Application – PhishGuard
+
+PhishGuard is a cybersecurity project designed to identify suspicious emails, SMS messages and URLs.
+
+The application will use different detection techniques.
+
+### Email Detection
+- Analyze email content.
+- Identify suspicious keywords.
+- Check suspicious links.
+- Detect urgency-based language.
+
+### SMS Detection
+- Analyze SMS content.
+- Identify suspicious offers.
+- Detect requests for OTPs or passwords.
+- Check suspicious URLs.
+
+### URL Detection
+- Analyze domain names.
+- Identify suspicious URL patterns.
+- Check for misleading domains.
+- Identify potentially unsafe links.
+
+### Basic Python Example
+
+```python
+suspicious_keywords = [
+    "urgent",
+    "verify",
+    "password",
+    "winner",
+    "click here",
+    "account blocked"
+]
+
+message = "Urgent! Verify your password now."
+
+for word in suspicious_keywords:
+    if word in message.lower():
+        print("Warning: Suspicious keyword detected:", word)
+```
+
+This is a basic keyword detection example. It does not independently prove that a message is malicious.
+
+## 10. Conclusion
+
+Phishing is one of the common techniques used by cybercriminals to steal sensitive information.
+
+Understanding phishing indicators helps users recognize suspicious messages and avoid cyber threats.
+
+Knowledge of phishing detection is also useful for developing cybersecurity applications such as PhishGuard.
