@@ -1,0 +1,194 @@
+# Day 12 – Python Tuples
+
+## 1. What is a Tuple?
+
+A tuple is a built-in Python data type used to store multiple values in a single variable.
+
+Tuples are:
+- Ordered
+- Immutable (cannot be changed after creation)
+- Allow duplicate values
+- Allow different data types
+
+**Syntax:**
+
+```python
+my_tuple = (10, 20, 30, 40)
+```
+
+## 2. Creating a Tuple
+
+```python
+numbers = (10, 20, 30, 40, 50)
+
+print(numbers)
+print(type(numbers))
+```
+
+**Output:**
+```text
+(10, 20, 30, 40, 50)
+<class 'tuple'>
+```
+
+## 3. Accessing Tuple Elements
+
+Tuples support indexing to access individual elements.
+
+```python
+fruits = ("apple", "banana", "mango", "orange")
+
+print(fruits[0])
+print(fruits[2])
+print(fruits[-1])
+```
+
+**Output:**
+```text
+apple
+mango
+orange
+```
+
+- Positive indexing starts from 0.
+- Negative indexing starts from -1.
+
+## 4. Tuple Immutability
+
+Tuples cannot be modified after creation.
+
+```python
+numbers = (10, 20, 30, 40)
+
+numbers[1] = 50
+```
+
+**Output:**
+```text
+TypeError: 'tuple' object does not support item assignment
+```
+
+## 5. Tuple Methods
+
+Python tuples have two built-in methods.
+
+### count()
+
+Returns the number of times an element appears.
+
+```python
+numbers = (10, 20, 10, 30, 10)
+
+print(numbers.count(10))
+```
+
+Output: `3`
+
+### index()
+
+Returns the index of the first occurrence of an element.
+
+```python
+fruits = ("apple", "banana", "mango")
+
+print(fruits.index("mango"))
+```
+
+Output: `2`
+
+## 6. Tuple Operations
+
+### Length
+
+```python
+numbers = (10, 20, 30, 40)
+
+print(len(numbers))
+```
+
+### Concatenation
+
+Combines two tuples.
+
+```python
+a = (1, 2, 3)
+b = (4, 5, 6)
+
+print(a + b)
+```
+
+Output: `(1, 2, 3, 4, 5, 6)`
+
+### Repetition
+
+```python
+a = (1, 2)
+
+print(a * 3)
+```
+
+Output: `(1, 2, 1, 2, 1, 2)`
+
+### Slicing
+
+```python
+numbers = (10, 20, 30, 40, 50)
+
+print(numbers[1:4])
+```
+
+Output: `(20, 30, 40)`
+
+## 7. Single Element Tuple
+
+A single-element tuple must contain a comma.
+
+```python
+a = (10)
+b = (10,)
+
+print(type(a))
+print(type(b))
+```
+
+Output:
+```text
+<class 'int'>
+<class 'tuple'>
+```
+
+## 8. Difference Between List and Tuple
+
+| Feature | List | Tuple |
+|---|---|---|
+| Brackets | [ ] | ( ) |
+| Ordered | Yes | Yes |
+| Mutable | Yes | No |
+| Duplicates | Allowed | Allowed |
+| Modification | Possible | Not directly possible |
+
+## 9. Advantages of Tuples
+
+1. Protect data from accidental modification.
+2. Useful for storing fixed information.
+3. Can contain different data types.
+4. Support indexing and slicing.
+5. Can be used as dictionary keys when all their elements are hashable.
+
+## 10. Practical Example
+
+```python
+student = ("Sakshi", 19, "BTech Cyber Security", 8.5)
+
+print("Student Details:", student)
+print("Name:", student[0])
+print("Age:", student[1])
+print("Course:", student[2])
+print("Total Elements:", len(student))
+```
+
+## 11. Conclusion
+
+Tuples are useful when we need to store a collection of ordered values that should not be modified. Their immutability makes them different from lists.
+
+**Day 12 Topic Completed: Python Tuples**
