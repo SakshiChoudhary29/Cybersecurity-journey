@@ -1,105 +1,487 @@
-# Python Day 13 – Dictionaries and Sets (Theory)
+# Python Day 13: Dictionaries and Sets – Complete Theory
 
-## 1. Dictionaries
+# PART 1: DICTIONARIES
 
-A dictionary is a built-in Python data structure that stores information in key-value pairs.
+## 1. What is a Dictionary?
+
+A dictionary is a built-in Python data structure that stores information in the form of key-value pairs.
+
+Each item consists of a key and its corresponding value.
 
 ### Syntax
+```python
+dict_name = {
+    "key": "value"
+}
+```
+
+### Example
 ```python
 student = {
     "name": "Sakshi",
     "age": 19,
-    "course": "BTech"
+    "branch": "Cyber Security",
+    "marks": 95.5
 }
+
+print(student)
+print(type(student))
 ```
 
-### Properties
-1. Dictionaries are mutable.
-2. They store data in key-value pairs.
-3. They are written using curly brackets `{}`.
+Output:
+```text
+{'name': 'Sakshi', 'age': 19, 'branch': 'Cyber Security', 'marks': 95.5}
+<class 'dict'>
+```
+
+## 2. Properties of Dictionaries
+
+1. Dictionaries store data in key-value pairs.
+2. Dictionaries are mutable, meaning their values can be changed.
+3. They are created using curly brackets `{}`.
 4. Keys must be unique.
-5. Values can be of any data type.
-6. Keys must be immutable and hashable.
-7. Dictionaries preserve insertion order.
-8. Values are accessed using their keys.
+5. Values can be duplicated.
+6. Values can belong to any data type.
+7. Keys must be immutable and hashable.
+8. Dictionaries preserve insertion order.
+9. Dictionaries do not support numerical indexing like lists.
 
-### Accessing Values
+### Example: Different Data Types
 ```python
+info = {
+    "name": "Sakshi",
+    "age": 19,
+    "subjects": ["Python", "Java"],
+    "is_student": True,
+    "percentage": 85.5
+}
+
+print(info)
+```
+
+## 3. Accessing Dictionary Elements
+
+We access dictionary values using their corresponding keys.
+
+### Syntax
+```python
+dict_name["key"]
+```
+
+### Example
+```python
+student = {
+    "name": "Sakshi",
+    "age": 19,
+    "branch": "Cyber Security"
+}
+
 print(student["name"])
-print(student.get("age"))
+print(student["age"])
 ```
 
-### Adding and Updating Values
+Output:
+```text
+Sakshi
+19
+```
+
+## 4. Adding New Elements
+
+We can add a new key-value pair by assigning a value to a new key.
+
+### Syntax
 ```python
-student["city"] = "Punjab"   # Add new pair
-student["age"] = 20          # Update existing value
+dict_name["new_key"] = value
 ```
 
-### Deleting Values
+### Example
 ```python
-student.pop("age")           # Removes specified key
-del student["course"]        # Deletes a key
+student = {
+    "name": "Sakshi",
+    "age": 19
+}
+
+student["city"] = "Hoshiarpur"
+
+print(student)
 ```
 
-### Empty Dictionary
+Output:
+```text
+{'name': 'Sakshi', 'age': 19, 'city': 'Hoshiarpur'}
+```
+
+## 5. Updating Existing Values
+
+We can update an existing dictionary value by assigning a new value to its key.
+
+### Example
 ```python
-data = {}
+student = {
+    "name": "Sakshi",
+    "age": 19
+}
+
+student["age"] = 20
+
+print(student)
 ```
 
-### Nested Dictionary
-A dictionary inside another dictionary.
+Output:
+```text
+{'name': 'Sakshi', 'age': 20}
+```
+
+Note: If the key already exists, its value gets updated. If it does not exist, a new pair is added.
+
+## 6. Empty Dictionary
+
+An empty dictionary is created using empty curly brackets.
+
+### Example
+```python
+my_dict = {}
+
+print(my_dict)
+print(type(my_dict))
+```
+
+Output:
+```text
+{}
+<class 'dict'>
+```
+
+## 7. Nested Dictionary
+
+A dictionary inside another dictionary is called a nested dictionary.
+
+It is useful for storing structured information.
+
+### Example
+```python
+student = {
+    "name": "Sakshi",
+    "subjects": {
+        "Python": 95,
+        "Java": 88,
+        "DSA": 90
+    }
+}
+
+print(student["name"])
+print(student["subjects"])
+print(student["subjects"]["Python"])
+```
+
+Output:
+```text
+Sakshi
+{'Python': 95, 'Java': 88, 'DSA': 90}
+95
+```
+
+## 8. Dictionary Methods
+
+### Method 1: keys()
+
+Returns all the keys present in a dictionary.
+
+Syntax:
+```python
+dict_name.keys()
+```
+
+Example:
+```python
+student = {
+    "name": "Sakshi",
+    "age": 19,
+    "branch": "Cyber Security"
+}
+
+print(student.keys())
+```
+
+Output:
+```text
+dict_keys(['name', 'age', 'branch'])
+```
+
+### Method 2: values()
+
+Returns all the values present in a dictionary.
+
+Syntax:
+```python
+dict_name.values()
+```
+
+Example:
+```python
+print(student.values())
+```
+
+Output:
+```text
+dict_values(['Sakshi', 19, 'Cyber Security'])
+```
+
+### Method 3: items()
+
+Returns all key-value pairs as tuples.
+
+Syntax:
+```python
+dict_name.items()
+```
+
+Example:
+```python
+print(student.items())
+```
+
+Output:
+```text
+dict_items([('name', 'Sakshi'), ('age', 19), ('branch', 'Cyber Security')])
+```
+
+### Method 4: get()
+
+Returns the value associated with a specified key.
+
+Syntax:
+```python
+dict_name.get("key")
+```
+
+Example:
+```python
+print(student.get("name"))
+print(student.get("marks"))
+```
+
+Output:
+```text
+Sakshi
+None
+```
+
+Important difference:
+
+```python
+print(student.get("marks"))  # Returns None
+print(student["marks"])      # Raises KeyError
+```
+
+The `get()` method is safer when a key might not exist.
+
+### Method 5: update()
+
+Adds new key-value pairs or updates existing values.
+
+Syntax:
+```python
+dict_name.update({"key": "value"})
+```
+
+Example:
+```python
+student.update({
+    "city": "Hoshiarpur",
+    "age": 20
+})
+
+print(student)
+```
+
+### Method 6: pop()
+
+Removes a specified key and returns its value.
+
+Syntax:
+```python
+dict_name.pop("key")
+```
+
+Example:
+```python
+student = {
+    "name": "Sakshi",
+    "age": 19,
+    "city": "Hoshiarpur"
+}
+
+removed_value = student.pop("age")
+
+print("Removed value:", removed_value)
+print(student)
+```
+
+Output:
+```text
+Removed value: 19
+{'name': 'Sakshi', 'city': 'Hoshiarpur'}
+```
+
+### Method 7: popitem()
+
+Removes and returns the last inserted key-value pair.
+
+Example:
+```python
+student = {
+    "name": "Sakshi",
+    "age": 19,
+    "city": "Hoshiarpur"
+}
+
+print(student.popitem())
+print(student)
+```
+
+### Method 8: clear()
+
+Removes all elements from a dictionary.
+
+Example:
+```python
+student = {
+    "name": "Sakshi",
+    "age": 19
+}
+
+student.clear()
+
+print(student)
+```
+
+Output:
+```text
+{}
+```
+
+### Method 9: copy()
+
+Creates a shallow copy of a dictionary.
+
+Example:
+```python
+student = {
+    "name": "Sakshi",
+    "age": 19
+}
+
+new_student = student.copy()
+
+print(new_student)
+```
+
+### Method 10: fromkeys()
+
+Creates a new dictionary using the given keys and a common initial value.
+
+Example:
+```python
+subjects = ["Python", "Java", "DSA"]
+
+marks = dict.fromkeys(subjects, 0)
+
+print(marks)
+```
+
+Output:
+```text
+{'Python': 0, 'Java': 0, 'DSA': 0}
+```
+
+## 9. Other Useful Dictionary Operations
+
+### len()
+
+Returns the total number of key-value pairs.
 
 ```python
 student = {
     "name": "Sakshi",
-    "marks": {
-        "Python": 95,
-        "Java": 85
-    }
+    "age": 19,
+    "branch": "Cyber Security"
 }
 
-print(student["marks"]["Python"])
-```
-
-### Dictionary Methods
-
-| Method | Description |
-|---|---|
-| keys() | Returns all keys |
-| values() | Returns all values |
-| items() | Returns key-value pairs |
-| get() | Returns value of a key |
-| update() | Adds or updates pairs |
-| pop() | Removes specified key |
-| clear() | Removes all elements |
-| copy() | Creates a shallow copy |
-
-### Length of Dictionary
-```python
 print(len(student))
 ```
 
-## 2. Sets
+Output: `3`
 
-A set is a built-in Python data structure that stores unique elements.
+### del
+
+Deletes a particular key-value pair.
+
+```python
+del student["age"]
+print(student)
+```
+
+### Membership Operators
+
+The `in` and `not in` operators check whether a key exists in a dictionary.
+
+```python
+print("name" in student)
+print("age" not in student)
+```
+
+### Type Conversion
+
+We can convert dictionary keys or values into lists.
+
+```python
+student = {
+    "name": "Sakshi",
+    "age": 19
+}
+
+print(list(student.keys()))
+print(list(student.values()))
+```
+
+---
+
+# PART 2: SETS
+
+## 1. What is a Set?
+
+A set is a built-in Python data structure that stores a collection of unique elements.
 
 ### Syntax
 ```python
-numbers = {1, 2, 3, 4, 5}
+set_name = {1, 2, 3, 4}
 ```
-
-### Properties
-1. Sets are mutable.
-2. Sets contain only unique elements.
-3. Duplicate elements are automatically removed.
-4. Sets are unordered.
-5. Sets do not support indexing.
-6. Elements must be immutable and hashable.
-7. Sets can contain different data types.
 
 ### Example
 ```python
-numbers = {1, 2, 2, 3, 3, 4}
+numbers = {1, 2, 3, 4, 5}
+
+print(numbers)
+print(type(numbers))
+```
+
+## 2. Properties of Sets
+
+1. Sets are mutable.
+2. Sets contain only unique elements.
+3. Duplicate values are automatically removed.
+4. Sets are unordered.
+5. Sets do not support indexing.
+6. Elements must be immutable and hashable.
+7. Sets can store different data types.
+8. Sets are useful for removing duplicate values and performing mathematical set operations.
+
+### Example: Duplicate Values
+```python
+numbers = {1, 2, 2, 3, 3, 4, 4}
+
 print(numbers)
 ```
 
@@ -108,91 +490,377 @@ Output:
 {1, 2, 3, 4}
 ```
 
-### Empty Set
+## 3. Empty Set
+
+An empty set is created using the `set()` function.
+
+Example:
 ```python
 my_set = set()
+
+print(my_set)
+print(type(my_set))
 ```
 
-Note: `{}` creates an empty dictionary, not an empty set.
+Important:
+```python
+a = {}       # Empty dictionary
+b = set()    # Empty set
+```
 
-### Set Methods
+## 4. Adding Elements
 
-| Method | Description |
+### add()
+
+Adds one element to a set.
+
+Syntax:
+```python
+set_name.add(element)
+```
+
+Example:
+```python
+fruits = {"apple", "banana"}
+
+fruits.add("mango")
+
+print(fruits)
+```
+
+## 5. Removing Elements
+
+### Method 1: remove()
+
+Removes a specified element from the set.
+
+If the element does not exist, it raises a KeyError.
+
+Example:
+```python
+fruits = {"apple", "banana", "mango"}
+
+fruits.remove("banana")
+
+print(fruits)
+```
+
+### Method 2: discard()
+
+Removes a specified element if it exists.
+
+It does not raise an error if the element is absent.
+
+Example:
+```python
+fruits = {"apple", "banana", "mango"}
+
+fruits.discard("orange")
+
+print(fruits)
+```
+
+### Difference between remove() and discard()
+
+| remove() | discard() |
 |---|---|
-| add() | Adds an element |
-| remove() | Removes an element; error if missing |
-| discard() | Removes an element without error if missing |
-| pop() | Removes an arbitrary element |
-| clear() | Removes all elements |
-| copy() | Creates a shallow copy |
-| update() | Adds elements from another iterable |
+| Removes specified element | Removes specified element |
+| Raises error if absent | Does not raise error if absent |
 
-### Set Operations
+## 6. pop()
 
-**1. Union**
+Removes and returns an arbitrary element from a set.
 
-Combines two sets and removes duplicates.
+Example:
+```python
+numbers = {10, 20, 30, 40}
+
+removed = numbers.pop()
+
+print("Removed:", removed)
+print("Remaining:", numbers)
+```
+
+Note: We cannot predict which element will be removed.
+
+## 7. clear()
+
+Removes all elements from a set.
+
+Example:
+```python
+numbers = {1, 2, 3, 4}
+
+numbers.clear()
+
+print(numbers)
+```
+
+Output:
+```text
+set()
+```
+
+## 8. copy()
+
+Creates a shallow copy of a set.
+
+Example:
+```python
+A = {1, 2, 3}
+
+B = A.copy()
+
+print(B)
+```
+
+## 9. Set Operations
+
+Consider two sets:
+
+```python
+A = {1, 2, 3, 4}
+B = {3, 4, 5, 6}
+```
+
+### Method 1: union()
+
+Combines elements of both sets and returns a new set containing unique values.
+
+Example:
+```python
+print(A.union(B))
+```
+
+Output:
+```text
+{1, 2, 3, 4, 5, 6}
+```
+
+Operator: `|`
+
+```python
+print(A | B)
+```
+
+### Method 2: intersection()
+
+Returns only the common elements present in both sets.
+
+Example:
+```python
+print(A.intersection(B))
+```
+
+Output:
+```text
+{3, 4}
+```
+
+Operator: `&`
+
+```python
+print(A & B)
+```
+
+### Method 3: difference()
+
+Returns elements present in the first set but not in the second set.
+
+Example:
+```python
+print(A.difference(B))
+```
+
+Output:
+```text
+{1, 2}
+```
+
+Operator: `-`
+
+```python
+print(A - B)
+```
+
+### Method 4: symmetric_difference()
+
+Returns elements that are present in either set but not in both.
+
+Example:
+```python
+print(A.symmetric_difference(B))
+```
+
+Output:
+```text
+{1, 2, 5, 6}
+```
+
+Operator: `^`
+
+```python
+print(A ^ B)
+```
+
+## 10. Updating Sets
+
+### update()
+
+Adds all elements from another iterable into the existing set.
+
+Example:
+```python
+A = {1, 2, 3}
+B = {3, 4, 5}
+
+A.update(B)
+
+print(A)
+```
+
+Output:
+```text
+{1, 2, 3, 4, 5}
+```
+
+### Difference between union() and update()
+
+- `union()` returns a new set without changing the original sets.
+- `update()` modifies the original set.
+
+### intersection_update()
+
+Keeps only common elements in the original set.
+
+```python
+A = {1, 2, 3, 4}
+B = {3, 4, 5}
+
+A.intersection_update(B)
+
+print(A)
+```
+
+Output:
+```text
+{3, 4}
+```
+
+### difference_update()
+
+Removes elements from the original set that are also present in another set.
+
+```python
+A = {1, 2, 3, 4}
+B = {3, 4, 5}
+
+A.difference_update(B)
+
+print(A)
+```
+
+Output:
+```text
+{1, 2}
+```
+
+### symmetric_difference_update()
+
+Keeps only elements that are not common between two sets.
 
 ```python
 A = {1, 2, 3}
 B = {3, 4, 5}
 
-print(A.union(B))
+A.symmetric_difference_update(B)
+
+print(A)
 ```
 
-Output: `{1, 2, 3, 4, 5}`
+Output:
+```text
+{1, 2, 4, 5}
+```
 
-**2. Intersection**
+## 11. Other Useful Set Operations
 
-Returns common elements.
+### len()
+
+Returns the number of unique elements.
 
 ```python
-print(A.intersection(B))
+numbers = {1, 2, 3, 4}
+
+print(len(numbers))
 ```
 
-Output: `{3}`
+### Membership Operators
 
-**3. Difference**
-
-Returns elements present in the first set but not the second.
+Check whether an element exists in a set.
 
 ```python
-print(A.difference(B))
+numbers = {1, 2, 3, 4}
+
+print(2 in numbers)
+print(5 not in numbers)
 ```
 
-Output: `{1, 2}`
+### Type Conversion
 
-**4. Symmetric Difference**
-
-Returns elements that are not common to both sets.
+A list can be converted into a set to remove duplicates.
 
 ```python
-print(A.symmetric_difference(B))
+numbers = [1, 2, 2, 3, 4, 4]
+
+unique_numbers = set(numbers)
+
+print(unique_numbers)
 ```
 
-Output: `{1, 2, 4, 5}`
+Note: Lists cannot be stored as set elements because they are unhashable. Tuples can be stored if their contents are hashable.
 
-## 3. Difference Between Dictionary and Set
+---
+
+# PART 3: DIFFERENCE BETWEEN DICTIONARY AND SET
 
 | Dictionary | Set |
 |---|---|
 | Stores key-value pairs | Stores unique elements |
-| Keys must be unique | All elements must be unique |
-| Values can be mutable | Elements must be hashable |
-| Access using keys | No indexing |
-| Mutable | Mutable |
-| `{ "a": 1 }` | `{1, 2, 3}` |
+| Keys must be unique | Elements must be unique |
+| Values can be duplicated | Duplicate elements are removed |
+| Access values using keys | No indexing |
+| Written using `{}` | Written using `{}` |
+| Empty dictionary: `{}` | Empty set: `set()` |
 
-## 4. Important Points to Remember
+# FINAL REVISION
 
-- Dictionary keys cannot be duplicated.
-- Dictionary values can be duplicated.
-- Sets automatically remove duplicate elements.
-- Lists cannot be dictionary keys or set elements because they are unhashable.
-- Tuples can be keys or set elements if all their contents are hashable.
-- `get()` returns None for a missing key by default.
-- `remove()` raises an error if an element is absent.
-- `discard()` does not raise an error if an element is absent.
-- Sets do not guarantee a particular display order.
+## Dictionary Methods
+- keys()
+- values()
+- items()
+- get()
+- update()
+- pop()
+- popitem()
+- clear()
+- copy()
+- fromkeys()
+
+## Set Methods
+- add()
+- remove()
+- discard()
+- pop()
+- clear()
+- copy()
+- union()
+- intersection()
+- difference()
+- symmetric_difference()
+- update()
+- intersection_update()
+- difference_update()
+- symmetric_difference_update()
 
 **Day 13 Theory Completed!**
