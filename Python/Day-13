@@ -1,0 +1,198 @@
+# Python Day 13 – Dictionaries and Sets (Theory)
+
+## 1. Dictionaries
+
+A dictionary is a built-in Python data structure that stores information in key-value pairs.
+
+### Syntax
+```python
+student = {
+    "name": "Sakshi",
+    "age": 19,
+    "course": "BTech"
+}
+```
+
+### Properties
+1. Dictionaries are mutable.
+2. They store data in key-value pairs.
+3. They are written using curly brackets `{}`.
+4. Keys must be unique.
+5. Values can be of any data type.
+6. Keys must be immutable and hashable.
+7. Dictionaries preserve insertion order.
+8. Values are accessed using their keys.
+
+### Accessing Values
+```python
+print(student["name"])
+print(student.get("age"))
+```
+
+### Adding and Updating Values
+```python
+student["city"] = "Punjab"   # Add new pair
+student["age"] = 20          # Update existing value
+```
+
+### Deleting Values
+```python
+student.pop("age")           # Removes specified key
+del student["course"]        # Deletes a key
+```
+
+### Empty Dictionary
+```python
+data = {}
+```
+
+### Nested Dictionary
+A dictionary inside another dictionary.
+
+```python
+student = {
+    "name": "Sakshi",
+    "marks": {
+        "Python": 95,
+        "Java": 85
+    }
+}
+
+print(student["marks"]["Python"])
+```
+
+### Dictionary Methods
+
+| Method | Description |
+|---|---|
+| keys() | Returns all keys |
+| values() | Returns all values |
+| items() | Returns key-value pairs |
+| get() | Returns value of a key |
+| update() | Adds or updates pairs |
+| pop() | Removes specified key |
+| clear() | Removes all elements |
+| copy() | Creates a shallow copy |
+
+### Length of Dictionary
+```python
+print(len(student))
+```
+
+## 2. Sets
+
+A set is a built-in Python data structure that stores unique elements.
+
+### Syntax
+```python
+numbers = {1, 2, 3, 4, 5}
+```
+
+### Properties
+1. Sets are mutable.
+2. Sets contain only unique elements.
+3. Duplicate elements are automatically removed.
+4. Sets are unordered.
+5. Sets do not support indexing.
+6. Elements must be immutable and hashable.
+7. Sets can contain different data types.
+
+### Example
+```python
+numbers = {1, 2, 2, 3, 3, 4}
+print(numbers)
+```
+
+Output:
+```text
+{1, 2, 3, 4}
+```
+
+### Empty Set
+```python
+my_set = set()
+```
+
+Note: `{}` creates an empty dictionary, not an empty set.
+
+### Set Methods
+
+| Method | Description |
+|---|---|
+| add() | Adds an element |
+| remove() | Removes an element; error if missing |
+| discard() | Removes an element without error if missing |
+| pop() | Removes an arbitrary element |
+| clear() | Removes all elements |
+| copy() | Creates a shallow copy |
+| update() | Adds elements from another iterable |
+
+### Set Operations
+
+**1. Union**
+
+Combines two sets and removes duplicates.
+
+```python
+A = {1, 2, 3}
+B = {3, 4, 5}
+
+print(A.union(B))
+```
+
+Output: `{1, 2, 3, 4, 5}`
+
+**2. Intersection**
+
+Returns common elements.
+
+```python
+print(A.intersection(B))
+```
+
+Output: `{3}`
+
+**3. Difference**
+
+Returns elements present in the first set but not the second.
+
+```python
+print(A.difference(B))
+```
+
+Output: `{1, 2}`
+
+**4. Symmetric Difference**
+
+Returns elements that are not common to both sets.
+
+```python
+print(A.symmetric_difference(B))
+```
+
+Output: `{1, 2, 4, 5}`
+
+## 3. Difference Between Dictionary and Set
+
+| Dictionary | Set |
+|---|---|
+| Stores key-value pairs | Stores unique elements |
+| Keys must be unique | All elements must be unique |
+| Values can be mutable | Elements must be hashable |
+| Access using keys | No indexing |
+| Mutable | Mutable |
+| `{ "a": 1 }` | `{1, 2, 3}` |
+
+## 4. Important Points to Remember
+
+- Dictionary keys cannot be duplicated.
+- Dictionary values can be duplicated.
+- Sets automatically remove duplicate elements.
+- Lists cannot be dictionary keys or set elements because they are unhashable.
+- Tuples can be keys or set elements if all their contents are hashable.
+- `get()` returns None for a missing key by default.
+- `remove()` raises an error if an element is absent.
+- `discard()` does not raise an error if an element is absent.
+- Sets do not guarantee a particular display order.
+
+**Day 13 Theory Completed!**
