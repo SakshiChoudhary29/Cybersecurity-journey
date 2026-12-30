@@ -1,0 +1,169 @@
+Day 14: Python File I/O
+1. What is File I/O?
+File I/O stands for File Input and Output. It allows a Python program to create, read, write, update, and delete files.
+2. Opening a File
+Use the open() function:
+f = open("demo.txt", "r")
+Syntax:
+open("filename", "mode")
+File modes
+Mode	Meaning
+r	Read an existing file
+w	Write; replaces existing content or creates the file
+a	Append at the end or create the file
+r+	Read and write without truncating the file
+w+	Read and write; truncates existing content
+a+	Read and append; writing happens at the end
+3. Reading a File
+read()
+Reads the remaining content of the file.
+f = open("demo.txt", "r")
+data = f.read()
+print(data)
+f.close()
+readline()
+Reads one line at a time.
+f = open("demo.txt", "r")
+data = f.readline()
+print(data)
+f.close()
+readlines()
+Returns the lines as a list.
+f = open("demo.txt", "r")
+data = f.readlines()
+print(data)
+f.close()
+4. Writing to a File
+The w mode replaces the old content.
+f = open("demo.txt", "w")
+f.write("I want to learn Python.")
+f.close()
+5. Appending to a File
+The a mode adds content at the end without removing the existing content.
+f = open("demo.txt", "a")
+f.write("\nI want to learn Advanced Java.")
+f.close()
+6. Reading and Writing
+r+
+Allows reading and writing. The cursor starts at the beginning, so writing can overwrite existing characters.
+f = open("demo.txt", "r+")
+f.write("abc")
+f.seek(0)
+print(f.read())
+f.close()
+w+
+Truncates the file first, then allows reading and writing.
+f = open("demo.txt", "w+")
+f.write("abc")
+f.seek(0)
+print(f.read())
+f.close()
+a+
+Allows reading and appending. Use seek(0) to move to the beginning before reading.
+f = open("demo.txt", "a+")
+f.write("abc")
+f.seek(0)
+print(f.read())
+f.close()
+7. The with Statement
+The with statement closes the file automatically when the block ends.
+with open("demo.txt", "r") as f:
+    data = f.read()
+    print(data)
+Writing with with:
+with open("demo.txt", "w") as f:
+    characters_written = f.write("Hello Python")
+    print(characters_written)
+write() returns the number of characters written.
+8. Moving the File Cursor: seek()
+seek(0) moves the cursor to the beginning of the file.
+with open("demo.txt", "r+") as f:
+    f.write("abc")
+    f.seek(0)
+    print(f.read())
+9. Deleting a File
+The os module provides remove() to delete a file.
+import os
+
+os.remove("sample.txt")
+10. Practice Questions
+Q1. Create a file, write content, and read it
+with open("practice.txt", "w+") as f:
+    f.write("Hi Everyone\n")
+    f.write("We are learning File I/O\n")
+    f.write("Using Python\n")
+    f.write("I like programming.")
+
+    f.seek(0)
+    print(f.read())
+Q2. Replace a word in a file
+def replace_word():
+    with open("practice.txt", "r") as f:
+        data = f.read()
+
+    new_data = data.replace("Java", "Python")
+
+    with open("practice.txt", "w") as f:
+        f.write(new_data)
+
+replace_word()
+Q3. Check whether a word exists in a file
+with open("practice.txt", "r") as f:
+    data = f.read()
+
+if "learning" in data:
+    print("Yes")
+else:
+    print("Does not exist")
+Q4. Find a word and print its line number
+def check_for_word():
+    word = "learning"
+    line_no = 1
+
+    with open("practice.txt", "r") as f:
+        for line in f:
+            if word in line:
+                print(line_no)
+                print(line)
+                return
+
+            line_no += 1
+
+check_for_word()
+Q5. Count even numbers in a file
+Suppose practice.txt contains comma-separated numbers:
+1,2,3,4,5,6,7,8
+Python code:
+count = 0
+
+with open("practice.txt", "r") as f:
+    data = f.read()
+
+nums = data.split(",")
+
+for val in nums:
+    if int(val) % 2 == 0:
+        count += 1
+
+print(count)
+Output:
+4
+Note: Q5 needs a file containing comma-separated numbers. It will not work if the file contains sentences, because int() cannot convert ordinary words into integers.
+11. Important Functions
+Function	Purpose
+open()	Opens a file
+read()	Reads file content
+readline()	Reads one line
+readlines()	Reads lines into a list
+write()	Writes content
+close()	Closes a file
+seek()	Moves the file cursor
+os.remove()	Deletes a file
+split()	Splits a string into a list
+replace()	Replaces text in a string
+12. Key Takeaways
+- Use r to read, w to overwrite, and a to append.
+- Use with open(...) because it closes the file automatically.
+- Use seek(0) to move the cursor to the beginning.
+- Use os.remove() to delete a file.
+- The file must contain suitable data for the operation you perform.
