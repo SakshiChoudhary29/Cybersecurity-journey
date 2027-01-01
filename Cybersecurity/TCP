@@ -1,0 +1,245 @@
+# Day 16 – Transport Layer (TCP & UDP)
+
+## 1. Introduction to Transport Layer
+
+The Transport Layer is the fourth layer of the OSI model.
+
+It provides end-to-end communication between applications running on different devices.
+
+### Main Functions
+1. Segmentation and reassembly.
+2. End-to-end communication.
+3. Error detection.
+4. Flow control.
+5. Reliable data delivery (TCP).
+6. Port addressing.
+
+The two main protocols of the Transport Layer are:
+- TCP
+- UDP
+
+---
+
+## 2. TCP (Transmission Control Protocol)
+
+TCP stands for Transmission Control Protocol.
+
+It is a connection-oriented protocol that provides reliable communication between devices.
+
+### Features of TCP
+
+1. Connection-oriented.
+2. Reliable data transmission.
+3. Error detection and recovery.
+4. Acknowledgement mechanism.
+5. Maintains the correct order of data.
+6. Flow control.
+7. Congestion control.
+
+### Applications of TCP
+
+- Web browsing (HTTP/HTTPS).
+- Email communication.
+- File transfer.
+- Remote login.
+- Secure shell (SSH).
+
+### Example
+
+When downloading a file, TCP helps ensure that the data arrives reliably and in the correct order.
+
+---
+
+## 3. UDP (User Datagram Protocol)
+
+UDP stands for User Datagram Protocol.
+
+It is a connectionless protocol that sends data without establishing a connection first.
+
+### Features of UDP
+
+1. Connectionless communication.
+2. Faster and lightweight.
+3. No delivery guarantee.
+4. No acknowledgement mechanism.
+5. No built-in retransmission.
+6. No guarantee of data order.
+7. Low communication overhead.
+
+### Applications of UDP
+
+- Online gaming.
+- Live video streaming.
+- Voice and video calls.
+- DNS queries.
+- DHCP communication.
+
+### Example
+
+During a live video call, UDP can help deliver data quickly without waiting for retransmission of every lost packet.
+
+---
+
+## 4. Difference Between TCP and UDP
+
+| TCP | UDP |
+|---|---|
+| Connection-oriented | Connectionless |
+| Reliable delivery | No delivery guarantee |
+| Maintains data order | No ordering guarantee |
+| Uses acknowledgements | No acknowledgements |
+| Retransmits lost data | No built-in retransmission |
+| Higher overhead | Lower overhead |
+| Generally slower | Generally faster |
+| Used in file transfer | Used in real-time communication |
+
+---
+
+## 5. TCP Three-Way Handshake
+
+The TCP Three-Way Handshake is the process used to establish a TCP connection between a client and a server.
+
+It involves three steps:
+
+### Step 1: SYN
+The client sends a SYN packet to the server to request a connection.
+
+### Step 2: SYN-ACK
+The server responds with a SYN-ACK packet to acknowledge the request and synchronize its sequence number.
+
+### Step 3: ACK
+The client sends an ACK packet to acknowledge the server's response.
+
+After these three steps, the TCP connection is established.
+
+### Flow
+
+Client → SYN → Server
+
+Client ← SYN-ACK ← Server
+
+Client → ACK → Server
+
+**Connection Established**
+
+---
+
+## 6. TCP Connection Termination
+
+TCP uses a connection termination process to close an established connection.
+
+The commonly used process is a four-step handshake.
+
+### Steps
+
+1. FIN: One device requests to close its sending direction.
+2. ACK: The other device acknowledges the request.
+3. FIN: The other device requests to close its sending direction.
+4. ACK: The first device acknowledges the request.
+
+After the exchange, the connection is closed.
+
+---
+
+## 7. TCP Flags
+
+TCP flags are control bits in the TCP header used to manage communication and connections.
+
+### Important TCP Flags
+
+| Flag | Meaning | Purpose |
+|---|---|---|
+| SYN | Synchronize | Starts a connection |
+| ACK | Acknowledgement | Acknowledges received data |
+| FIN | Finish | Requests connection termination |
+| RST | Reset | Resets a connection |
+| PSH | Push | Requests prompt delivery to the application |
+| URG | Urgent | Indicates urgent data |
+
+### Important Security Point
+
+TCP flags are useful when analyzing network traffic and identifying unusual connection behaviour.
+
+For example, unexpected RST packets or unusual SYN patterns may indicate network problems or suspicious activity.
+
+---
+
+## 8. Ports and Port Numbers
+
+A port number identifies a particular application or service on a device.
+
+It helps the Transport Layer deliver data to the correct application.
+
+Port numbers range from 0 to 65535.
+
+### Types of Port Numbers
+
+**1. Well-Known Ports (0–1023)**
+
+Reserved for commonly used services.
+
+**2. Registered Ports (1024–49151)**
+
+Assigned for specific applications and services.
+
+**3. Dynamic or Private Ports (49152–65535)**
+
+Generally used for temporary client-side connections.
+
+---
+
+## 9. Important Network Ports
+
+| Port | Protocol | Service |
+|---|---|---|
+| 20, 21 | TCP | FTP |
+| 22 | TCP | SSH |
+| 23 | TCP | Telnet |
+| 25 | TCP | SMTP |
+| 53 | UDP/TCP | DNS |
+| 67, 68 | UDP | DHCP |
+| 80 | TCP | HTTP |
+| 110 | TCP | POP3 |
+| 143 | TCP | IMAP |
+| 443 | TCP | HTTPS |
+| 3306 | TCP | MySQL |
+
+Note: Modern protocols can use additional transports and ports. For example, HTTP/3 uses QUIC over UDP, commonly on port 443.
+
+---
+
+## 10. TCP and UDP Security
+
+Both TCP and UDP can be involved in network security risks.
+
+### TCP Security Risks
+
+1. SYN Flood Attacks: Attackers send many SYN requests to exhaust server resources.
+2. TCP Reset Attacks: Forged reset packets may attempt to disrupt connections.
+3. Port Scanning: Attackers check open ports to identify running services.
+
+### UDP Security Risks
+
+1. UDP Flood Attacks: Large numbers of UDP packets overwhelm a target.
+2. UDP Amplification: Attackers exploit services that send larger responses than the requests they receive.
+3. UDP Port Scanning: Attackers identify accessible UDP services.
+
+### Security Measures
+
+- Configure firewalls.
+- Close unnecessary ports.
+- Use intrusion detection systems.
+- Monitor network traffic.
+- Apply rate limiting.
+- Keep network services updated.
+
+---
+
+## 11. Introduction to Wireshark
+
+Wireshark is a network protocol analyzer used to capture and inspect network traffic.
+
+It helps cybersecurity professionals understand communication between devices.
+
+### Uses of Wireshark
+
