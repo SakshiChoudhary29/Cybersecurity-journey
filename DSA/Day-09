@@ -1,0 +1,296 @@
+# Day 16 – DSA: Sorting Algorithms
+
+## 1. Introduction to Sorting
+
+Sorting is the process of arranging data in a particular order.
+
+There are two main types of sorting:
+
+1. Ascending Order – Arranging elements from smallest to largest.
+2. Descending Order – Arranging elements from largest to smallest.
+
+Example:
+
+Original Array: `[5, 2, 8, 1, 3]`
+
+Ascending Order: `[1, 2, 3, 5, 8]`
+
+Descending Order: `[8, 5, 3, 2, 1]`
+
+## 2. Bubble Sort
+
+Bubble Sort is a simple sorting algorithm that repeatedly compares two adjacent elements and swaps them if they are in the wrong order.
+
+After each pass, the largest unsorted element moves to its correct position.
+
+### Algorithm
+
+1. Start from the first element.
+2. Compare two adjacent elements.
+3. Swap them if the first element is greater than the second.
+4. Move to the next pair.
+5. Repeat the process until the array is sorted.
+
+### Python Program
+
+```python
+arr = [5, 3, 8, 4, 2]
+
+n = len(arr)
+
+for i in range(n):
+    for j in range(0, n-i-1):
+
+        if arr[j] > arr[j+1]:
+            arr[j], arr[j+1] = arr[j+1], arr[j]
+
+print("Sorted Array:", arr)
+```
+
+### Output
+
+```text
+Sorted Array: [2, 3, 4, 5, 8]
+```
+
+### Time Complexity
+
+- Best Case: O(n) with an optimized early-exit implementation.
+- Average Case: O(n²)
+- Worst Case: O(n²)
+
+Space Complexity: O(1)
+
+## 3. Selection Sort
+
+Selection Sort is a sorting algorithm that repeatedly finds the smallest element from the unsorted portion and places it at the beginning.
+
+### Algorithm
+
+1. Start from the first element.
+2. Find the smallest element in the unsorted portion.
+3. Swap it with the first unsorted element.
+4. Move to the next position.
+5. Repeat until the array is sorted.
+
+### Python Program
+
+```python
+arr = [64, 25, 12, 22, 11]
+
+n = len(arr)
+
+for i in range(n):
+
+    min_index = i
+
+    for j in range(i+1, n):
+
+        if arr[j] < arr[min_index]:
+            min_index = j
+
+    arr[i], arr[min_index] = arr[min_index], arr[i]
+
+print("Sorted Array:", arr)
+```
+
+### Output
+
+```text
+Sorted Array: [11, 12, 22, 25, 64]
+```
+
+### Time Complexity
+
+- Best Case: O(n²)
+- Average Case: O(n²)
+- Worst Case: O(n²)
+
+Space Complexity: O(1)
+
+## 4. Insertion Sort
+
+Insertion Sort is a sorting algorithm that builds the sorted array one element at a time.
+
+It takes an element and inserts it into its correct position in the already sorted portion.
+
+### Algorithm
+
+1. Assume the first element is sorted.
+2. Select the next element as the key.
+3. Compare the key with previous elements.
+4. Shift larger elements one position to the right.
+5. Insert the key at its correct position.
+6. Repeat until the array is sorted.
+
+### Python Program
+
+```python
+arr = [12, 11, 13, 5, 6]
+
+for i in range(1, len(arr)):
+
+    key = arr[i]
+    j = i - 1
+
+    while j >= 0 and arr[j] > key:
+
+        arr[j+1] = arr[j]
+        j -= 1
+
+    arr[j+1] = key
+
+print("Sorted Array:", arr)
+```
+
+### Output
+
+```text
+Sorted Array: [5, 6, 11, 12, 13]
+```
+
+### Time Complexity
+
+- Best Case: O(n)
+- Average Case: O(n²)
+- Worst Case: O(n²)
+
+Space Complexity: O(1)
+
+## 5. Swapping Elements
+
+Swapping means exchanging the values of two variables or elements.
+
+Python allows swapping without using a temporary variable.
+
+### Example
+
+```python
+a = 10
+b = 20
+
+a, b = b, a
+
+print("a =", a)
+print("b =", b)
+```
+
+### Output
+
+```text
+a = 20
+b = 10
+```
+
+Swapping is commonly used in sorting algorithms.
+
+## 6. Ascending and Descending Order
+
+### Ascending Order
+
+Elements are arranged from smallest to largest.
+
+```python
+arr = [5, 2, 8, 1, 3]
+
+arr.sort()
+
+print(arr)
+```
+
+Output:
+
+```text
+[1, 2, 3, 5, 8]
+```
+
+### Descending Order
+
+Elements are arranged from largest to smallest.
+
+```python
+arr = [5, 2, 8, 1, 3]
+
+arr.sort(reverse=True)
+
+print(arr)
+```
+
+Output:
+
+```text
+[8, 5, 3, 2, 1]
+```
+
+## 7. Comparison of Sorting Algorithms
+
+| Algorithm | Best Case | Average Case | Worst Case |
+|---|---|---|---|
+| Bubble Sort (optimized) | O(n) | O(n²) | O(n²) |
+| Selection Sort | O(n²) | O(n²) | O(n²) |
+| Insertion Sort | O(n) | O(n²) | O(n²) |
+
+### Space Complexity
+
+All three algorithms use O(1) auxiliary space in the implementations discussed above.
+
+## 8. Difference Between Sorting Algorithms
+
+### Bubble Sort
+- Compares adjacent elements.
+- Swaps elements when required.
+- Largest element moves to the end after each pass.
+
+### Selection Sort
+- Finds the minimum element.
+- Places it at the correct position.
+- Performs fewer swaps than Bubble Sort.
+
+### Insertion Sort
+- Builds the sorted portion gradually.
+- Inserts elements into their correct positions.
+- Works efficiently for small or nearly sorted arrays.
+
+## 9. Important Interview Questions
+
+1. What is sorting?
+2. What is ascending order?
+3. What is descending order?
+4. Explain Bubble Sort.
+5. Explain Selection Sort.
+6. Explain Insertion Sort.
+7. What is swapping?
+8. Which sorting algorithm is suitable for nearly sorted data?
+9. What is the worst-case time complexity of Bubble Sort?
+10. What is the difference between Selection Sort and Insertion Sort?
+11. Which sorting algorithms use O(1) auxiliary space?
+12. What is a stable sorting algorithm?
+
+## 10. Practice Questions
+
+1. Sort an array using Bubble Sort.
+2. Sort an array using Selection Sort.
+3. Sort an array using Insertion Sort.
+4. Arrange elements in ascending order.
+5. Arrange elements in descending order.
+6. Sort an array without using the built-in sort function.
+7. Count the number of swaps in Bubble Sort.
+8. Find the smallest and largest elements after sorting.
+9. Sort an array of strings alphabetically.
+10. Compare the number of comparisons performed by different sorting algorithms.
+
+## Day 16 – Summary
+
+Today I learned:
+
+- Introduction to Sorting.
+- Ascending and Descending Order.
+- Bubble Sort.
+- Selection Sort.
+- Insertion Sort.
+- Swapping Elements.
+- Time Complexity.
+- Space Complexity.
+- Comparison of Sorting Algorithms.
+
+**Next Topic:** Merge Sort and Quick Sort.
