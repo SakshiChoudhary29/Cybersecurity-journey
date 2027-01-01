@@ -1,0 +1,333 @@
+# Day 16 – Python Object-Oriented Programming (OOP)
+
+## 1. Introduction to OOP
+
+Object-Oriented Programming (OOP) is a programming approach based on classes and objects.
+
+It helps us organize code, reuse code and make programs easier to maintain.
+
+### Main Concepts of OOP
+1. Class
+2. Object
+3. Constructor
+4. Inheritance
+5. Polymorphism
+6. Encapsulation
+7. Abstraction
+
+---
+
+## 2. Class
+
+A class is a blueprint or template used to create objects.
+
+### Example:
+
+```python
+class Student:
+    name = "Sakshi"
+    age = 19
+
+print(Student.name)
+print(Student.age)
+```
+
+**Output:**
+```text
+Sakshi
+19
+```
+
+---
+
+## 3. Object
+
+An object is an instance of a class.
+
+A class defines the properties and behaviours, while an object uses them.
+
+### Example:
+
+```python
+class Student:
+    name = "Sakshi"
+
+s1 = Student()
+
+print(s1.name)
+```
+
+**Output:**
+```text
+Sakshi
+```
+
+Here, `s1` is an object of the Student class.
+
+---
+
+## 4. Constructor (__init__)
+
+A constructor is a special method that is automatically called when an object is created.
+
+In Python, `__init__()` is commonly used as the initializer to assign values to object attributes.
+
+### Example:
+
+```python
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+s1 = Student("Sakshi", 19)
+
+print(s1.name)
+print(s1.age)
+```
+
+**Output:**
+```text
+Sakshi
+19
+```
+
+---
+
+## 5. Self Keyword
+
+`self` represents the current object of a class.
+
+It is used to access instance variables and methods inside a class.
+
+### Example:
+
+```python
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print("Name:", self.name)
+
+s1 = Student("Sakshi")
+s1.display()
+```
+
+**Output:**
+```text
+Name: Sakshi
+```
+
+---
+
+## 6. Instance Variables
+
+Instance variables are variables that belong to individual objects.
+
+Each object can have different values.
+
+### Example:
+
+```python
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+s1 = Student("Sakshi", 19)
+s2 = Student("Rahul", 20)
+
+print(s1.name)
+print(s2.name)
+```
+
+**Output:**
+```text
+Sakshi
+Rahul
+```
+
+---
+
+## 7. Class Variables
+
+Class variables are declared inside a class but outside its methods.
+
+They are shared by all instances unless an instance overrides the attribute.
+
+### Example:
+
+```python
+class Student:
+    college = "ABC College"
+
+    def __init__(self, name):
+        self.name = name
+
+s1 = Student("Sakshi")
+s2 = Student("Rahul")
+
+print(s1.college)
+print(s2.college)
+```
+
+**Output:**
+```text
+ABC College
+ABC College
+```
+
+---
+
+## 8. Instance Methods
+
+Instance methods work with individual object data.
+
+They take `self` as their first parameter.
+
+### Example:
+
+```python
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def display(self):
+        print(self.name, self.age)
+
+s1 = Student("Sakshi", 19)
+s1.display()
+```
+
+**Output:**
+```text
+Sakshi 19
+```
+
+---
+
+## 9. Class Methods
+
+Class methods work with class-level data.
+
+They use the `@classmethod` decorator and take `cls` as their first parameter.
+
+### Example:
+
+```python
+class Student:
+    college = "ABC College"
+
+    @classmethod
+    def change_college(cls, name):
+        cls.college = name
+
+Student.change_college("XYZ College")
+
+print(Student.college)
+```
+
+**Output:**
+```text
+XYZ College
+```
+
+---
+
+## 10. Static Methods
+
+Static methods do not require access to instance or class variables.
+
+They use the `@staticmethod` decorator.
+
+### Example:
+
+```python
+class Calculator:
+
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(Calculator.add(10, 20))
+```
+
+**Output:**
+```text
+30
+```
+
+---
+
+## 11. Difference Between Instance, Class and Static Methods
+
+| Feature | Instance Method | Class Method | Static Method |
+|---|---|---|---|
+| Decorator | Not required | @classmethod | @staticmethod |
+| First Parameter | self | cls | None |
+| Access | Instance data | Class data | Neither automatically |
+| Purpose | Object operations | Class operations | Utility operations |
+
+---
+
+## 12. Complete OOP Example
+
+```python
+class Employee:
+
+    company = "Google"
+
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def display(self):
+        print("Name:", self.name)
+        print("Salary:", self.salary)
+
+    @classmethod
+    def show_company(cls):
+        print("Company:", cls.company)
+
+    @staticmethod
+    def message():
+        print("Welcome to the company!")
+
+e1 = Employee("Sakshi", 50000)
+
+e1.display()
+Employee.show_company()
+Employee.message()
+```
+
+**Output:**
+```text
+Name: Sakshi
+Salary: 50000
+Company: Google
+Welcome to the company!
+```
+
+---
+
+## 13. Advantages of OOP
+
+1. Code reusability.
+2. Better code organization.
+3. Easy maintenance.
+4. Data security through encapsulation.
+5. Flexibility and scalability.
+6. Reduces code duplication.
+
+---
+
+## 14. Important Interview Questions
+
+1. What is Object-Oriented Programming?
+2. What is a class?
+3. What is an object?
+4. What is a constructor?
+5. What is the purpose of self?
+6. What
